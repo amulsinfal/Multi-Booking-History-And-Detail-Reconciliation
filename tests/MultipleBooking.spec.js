@@ -83,7 +83,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(matchingCard).toBeVisible();
 
     await matchingCard.getByRole('link', { name: 'Book Now' }).click();
-    page.getByRole('heading', { name: 'Book Tickets' }).waitFor();
+    await page.getByRole('heading', { name: 'Book Tickets' }).waitFor();
     await expect(page.getByRole('heading', { name: 'Book Tickets' })).toBeVisible();
 
     bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
