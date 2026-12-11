@@ -40,12 +40,14 @@ test('Test Multiple Bookings', async ({ page }) => {
     await matchingCard.getByRole('link', { name: 'Book Now' }).click();
     await expect(page.getByRole('heading', { name: 'Book Tickets' })).toBeVisible();
 
+    // updated the while block - sets the ticket count in the bookTicketCount variable
     let bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     while (bookTicketCount !== event1TicketCount) {
         await page.getByRole('button', { name: '+' }).click();
-        // bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-        await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
+        bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     }
+    // asserting the ticket count is as expected.
+    await expect(page.locator('#ticket-count')).toHaveText(event1TicketCount);
 
     await page.getByRole('textbox', { name: 'Full Name' }).fill(customerNameInput);
     await page.getByRole('textbox', { name: 'Email' }).fill(customerEmailInput);
@@ -97,6 +99,8 @@ test('Test Multiple Bookings', async ({ page }) => {
         await page.getByRole('button', { name: '+' }).click();
         bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     }
+    // asserting the ticket count is as expected.
+    await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
 
     await page.getByRole('textbox', { name: 'Full Name' }).fill(customerNameInput);
     await page.getByRole('textbox', { name: 'Email' }).fill(customerEmailInput);
@@ -121,7 +125,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     console.log(`Second Booking Total price: ${booking2TotalPrice}`);
 
     expect(booking2Ref).toBeTruthy();
-    expect(booking2TicketCount).toEqual('2');
+    expect(booking2TicketCount).toEqual(event2TicketCount);
     expect(booking2Ref).not.toEqual(booking1Ref);
 
     // expect(event2Title).not.toEqual(event1Title);
@@ -138,8 +142,9 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(booking1).toBeVisible();
     await expect(booking1.locator('.booking-ref')).toHaveText(booking1Ref);
     await expect(booking1.getByText('confirmed')).toBeVisible();
-    await expect(booking1.locator('h3.text-base')).toHaveText(event1Title);
-    await expect(booking1.getByText('Ticket')).toContainText('1');
+    await expect(booking1.locator('h3.text-base')).toHaveText(booking1EventTitle);  // updated from event1Title to booking1EventTitle value cpatured from confirmed booking page.
+    const booking1_ticketCount = (await booking1.getByText('Ticket').textContent())?.match(/\d+/)?.[0];// initially 🎫 1 ticket is return using match() to extract value 1. 
+    expect(booking1_ticketCount).toBe(booking1TicketCount);  // updated from literal value "1" to booking1TicketCount value cpatured from confirmed booking page.
     await expect(booking1.locator('div.flex p:has-text("$")')).toHaveText(booking1TotalPrice);
 
     const finalBookingId1 = (await booking1.locator('#booking-id').textContent()).replace('#', '');
@@ -151,8 +156,9 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(booking2).toBeVisible();
     await expect(booking2.locator('.booking-ref')).toHaveText(booking2Ref);
     await expect(booking2.getByText('confirmed')).toBeVisible();
-    await expect(booking2.locator('h3.text-base')).toHaveText(event2Title);
-    await expect(booking2.getByText('Ticket')).toContainText('2');
+    await expect(booking2.locator('h3.text-base')).toHaveText(booking2EventTitle); // updated from event2Title to booking2EventTitle value cpatured from confirmed booking page.
+    const booking2_ticketCount = (await booking2.getByText('Ticket').textContent())?.match(/\d+/)?.[0]; // initially 🎫 2 tickets is return using match() to extract value 2. 
+    expect(booking2_ticketCount).toBe(booking2TicketCount);    // updated from literal value "2" to booking2TicketCount value cpatured from confirmed booking page.
     await expect(booking2.locator('div.flex p:has-text("$")')).toHaveText(booking2TotalPrice);
 
     const finalBookingId2 = (await booking2.locator('#booking-id').textContent()).replace('#', '');
@@ -167,7 +173,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     // BOOKINGS DETAILS PAGE - BOOKING 1
     await expect(page.getByText(booking1Ref).first()).toBeVisible();
     const bookingDetail = page.locator('div.space-y-3 div.flex');
-    await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(event1Title);
+    await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(booking1EventTitle);    // Update the event1Title to booking1EventTitle
     await expect(bookingDetail.filter({ hasText: 'Email' }).locator('span.text-right')).toHaveText(customerEmailInput);
 
     //await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('1');
@@ -192,7 +198,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(page).toHaveURL(`https://eventhub.rahulshettyacademy.com/bookings/${finalBookingId2}`);
 
     // BOOKINGS DETAILS PAGE - BOOKING 2
-    await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(event2Title);
+    await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(booking2EventTitle);     // Update the event2Title to booking2EventTitle 
     await expect(bookingDetail.filter({ hasText: 'Email' }).locator('span.text-right')).toHaveText(customerEmailInput);
 
     // await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('2');
