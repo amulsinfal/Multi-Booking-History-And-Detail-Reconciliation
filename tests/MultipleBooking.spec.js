@@ -42,9 +42,12 @@ test('Test Multiple Bookings', async ({ page }) => {
 
     // updated the while block - sets the ticket count in the bookTicketCount variable
     let bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-    while (bookTicketCount !== event1TicketCount) {
+    // while (bookTicketCount !== event1TicketCount) {
+    //     await page.getByRole('button', { name: '+' }).click();
+    //     bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
+    // }
+    for (let i = 0; i < Number(event1TicketCount) - 1; i++) {
         await page.getByRole('button', { name: '+' }).click();
-        bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     }
     // asserting the ticket count is as expected.
     await expect(page.locator('#ticket-count')).toHaveText(event1TicketCount);
@@ -75,7 +78,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     // booking 1 reference is non-empty
     expect(booking1Ref).toBeTruthy();
     // booking 1 ticket count is 1
-    expect(booking1TicketCount).toEqual('1');
+    expect(booking1TicketCount).toEqual(event1TicketCount);
 
     // Return to Events catalog and create second booking
     await page.goBack();
@@ -95,9 +98,12 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Book Tickets' })).toBeVisible();
 
     bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-    while (bookTicketCount !== event2TicketCount) {
+    // while (bookTicketCount !== event2TicketCount) {
+    //     await page.getByRole('button', { name: '+' }).click();
+    //     await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
+    // }
+    for (let i = 0; i < Number(event2TicketCount) - 1; i++) {
         await page.getByRole('button', { name: '+' }).click();
-        bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     }
     // asserting the ticket count is as expected.
     await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
