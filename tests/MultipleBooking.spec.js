@@ -55,6 +55,11 @@ test('Test Multiple Bookings', async ({ page }) => {
 
     // Capture & verify first booking payload
     console.log("------ BOOK TICKET PAGE FOR FIRST BOOKING ------");
+    
+    // Update - Capturing the event title
+    const booking1EventTitle = (await page.locator('h1.font-bold').textContent())?.trim();
+    console.log(`First Booking Title: ${booking1EventTitle}`);
+
     const booking1Ref = (await page.locator('div.flex').filter({ hasText: 'Booking Ref' }).locator('span.font-medium').textContent())?.trim();
     console.log(`First Booking Ref: ${booking1Ref}`);
     const booking1CustomerName = (await page.locator('div.flex').filter({ hasText: 'Customer' }).locator('span.font-medium').textContent())?.trim();
@@ -100,6 +105,11 @@ test('Test Multiple Bookings', async ({ page }) => {
 
     // Capture second booking payload & confirm it differs from first booking
     console.log("------ BOOK TICKET PAGE FOR SECOND BOOKING ------");
+    
+    // Update - Capturing the event title
+    const booking2EventTitle = (await page.locator('h1.font-bold').textContent())?.trim();
+    console.log(`Second Booking Title: ${booking2EventTitle}`);
+    
     const booking2Ref = (await page.locator('div.flex').filter({ hasText: 'Booking Ref' }).locator('span.font-medium').textContent())?.trim();
     console.log(`Second Booking Ref: ${booking2Ref}`);
     const booking2CustomerName = (await page.locator('div.flex').filter({ hasText: 'Customer' }).locator('span.font-medium').textContent())?.trim();
@@ -112,7 +122,10 @@ test('Test Multiple Bookings', async ({ page }) => {
     expect(booking2Ref).toBeTruthy();
     expect(booking2TicketCount).toEqual('2');
     expect(booking2Ref).not.toEqual(booking1Ref);
-    expect(event2Title).not.toEqual(event1Title);
+    
+    // expect(event2Title).not.toEqual(event1Title);
+    // confirming the first booking title differs from second booking title
+    expect(booking2EventTitle).not.toEqual(booking1EventTitle);
 
     // Open My Bookings and locate both cards by booking reference text only (do not assume card order)
     await page.getByRole('button', { name: 'View My Bookings' }).click();
@@ -174,7 +187,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('2');
     await expect(bookingDetail.filter({ hasText: 'Price per ticket' }).locator('span.text-right')).toHaveText('$300');
     await expect(bookingDetail.filter({ hasText: 'Total Paid' }).locator('span').filter({ hasText: '$' })).toHaveText('$600');
-    
+
     // Confirm first booking's reference does not appear by mistake on the second booking's detail page
     await expect(page.getByText(booking1Ref)).toHaveCount(0);
 });
