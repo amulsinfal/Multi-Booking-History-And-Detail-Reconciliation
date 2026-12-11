@@ -168,9 +168,14 @@ test('Test Multiple Bookings', async ({ page }) => {
     const bookingDetail = page.locator('div.space-y-3 div.flex');
     await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(event1Title);
     await expect(bookingDetail.filter({ hasText: 'Email' }).locator('span.text-right')).toHaveText(customerEmailInput);
-    await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('1');
+
+    //await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('1');
+
+    // Comparing the Ticket count value with booking1TicketCount, the value captured from the Booking confirmed Page.
+    await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText(booking1TicketCount)
+
     await expect(bookingDetail.filter({ hasText: 'Price per ticket' }).locator('span.text-right')).toHaveText('$1,500');
-    
+
     //await expect(bookingDetail.filter({ hasText: 'Total Paid' }).locator('span').filter({ hasText: '$' })).toHaveText('$1,500');
 
     // Comparing the Total Paid value with booking1TotalPrice, the value captured from the Booking confirmed Page.
@@ -188,9 +193,14 @@ test('Test Multiple Bookings', async ({ page }) => {
     // BOOKINGS DETAILS PAGE - BOOKING 2
     await expect(bookingDetail.filter({ hasText: 'Event' }).locator('span.text-right')).toHaveText(event2Title);
     await expect(bookingDetail.filter({ hasText: 'Email' }).locator('span.text-right')).toHaveText(customerEmailInput);
-    await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('2');
+
+    // await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText('2');
+
+    // Comparing the Ticket count value with booking2TicketCount, the value captured from the Booking confirmed Page.
+    await expect(bookingDetail.filter({ hasText: 'Tickets' }).locator('span.text-right')).toHaveText(booking2TicketCount)
+
     await expect(bookingDetail.filter({ hasText: 'Price per ticket' }).locator('span.text-right')).toHaveText('$300');
-    
+
     // await expect(bookingDetail.filter({ hasText: 'Total Paid' }).locator('span').filter({ hasText: '$' })).toHaveText('$600');
 
     // Comparing the Total Paid value with booking2TotalPrice, the value captured from the Booking confirmed Page.
