@@ -43,7 +43,8 @@ test('Test Multiple Bookings', async ({ page }) => {
     let bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
     while (bookTicketCount !== event1TicketCount) {
         await page.getByRole('button', { name: '+' }).click();
-        bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
+        // bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
+        await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
     }
 
     await page.getByRole('textbox', { name: 'Full Name' }).fill(customerNameInput);
