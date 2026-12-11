@@ -134,7 +134,7 @@ test('Test Multiple Bookings', async ({ page }) => {
     console.log(`------ MY BOOKINGS PAGE ------`);
     // Verify Booking 1 Card
     const booking1 = page.locator('#booking-card').filter({ hasText: booking1Ref });
-    // await expect(booking1).toBeVisible();
+    await expect(booking1).toBeVisible();
     await expect(booking1.locator('.booking-ref')).toHaveText(booking1Ref);
     await expect(booking1.getByText('confirmed')).toBeVisible();
     await expect(booking1.locator('h3.text-base')).toHaveText(event1Title);
