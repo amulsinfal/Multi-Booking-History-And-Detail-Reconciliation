@@ -42,10 +42,6 @@ test('Test Multiple Bookings', async ({ page }) => {
 
     // updated the while block - sets the ticket count in the bookTicketCount variable
     let bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-    // while (bookTicketCount !== event1TicketCount) {
-    //     await page.getByRole('button', { name: '+' }).click();
-    //     bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-    // }
     for (let i = 0; i < Number(event1TicketCount) - 1; i++) {
         await page.getByRole('button', { name: '+' }).click();
     }
@@ -98,10 +94,6 @@ test('Test Multiple Bookings', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Book Tickets' })).toBeVisible();
 
     bookTicketCount = (await page.locator('#ticket-count').textContent())?.trim();
-    // while (bookTicketCount !== event2TicketCount) {
-    //     await page.getByRole('button', { name: '+' }).click();
-    //     await expect(page.locator('#ticket-count')).toHaveText(event2TicketCount);
-    // }
     for (let i = 0; i < Number(event2TicketCount) - 1; i++) {
         await page.getByRole('button', { name: '+' }).click();
     }
